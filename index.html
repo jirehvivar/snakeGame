@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Snake Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header class="topbar">
+      <div class="title">
+        <h1>Snake</h1>
+        <p>Arrow keys / WASD · Space = Pause · R = Restart</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="label">Score</div>
+          <div class="value" id="score">0</div>
+        </div>
+
+        <div class="stat">
+          <div class="label">Best</div>
+          <div class="value" id="best">0</div>
+        </div>
+
+        <div class="stat">
+          <div class="label">Speed</div>
+          <select id="speed">
+            <option value="140">Easy</option>
+            <option value="110" selected>Normal</option>
+            <option value="85">Fast</option>
+            <option value="65">Insane</option>
+          </select>
+        </div>
+
+        <div class="stat">
+          <div class="label">Walls</div>
+          <label class="check">
+            <input type="checkbox" id="wallsOn" checked />
+            <span>Death</span>
+          </label>
+        </div>
+
+        <div class="stat">
+          <div class="label">Bonus Apple</div>
+          <label class="check">
+            <input type="checkbox" id="bonusAppleOn" checked />
+            <span>Every 5</span>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <!-- game -->
+    <main class="stage">
+      <canvas id="game" width="600" height="600"></canvas>
+
+      <div class="overlay" id="overlay">
+        <div class="card">
+          <h2 id="overlayTitle">Snake</h2>
+          <p id="overlayText">Press <b>Enter</b> to start</p>
+
+          <div class="buttons">
+            <button id="startBtn">Start</button>
+            <button id="restartBtn" class="secondary">Restart</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- mobile Controls -->
+    <footer class="controls">
+      <button class="pad" data-dir="up">▲</button>
+      <div class="row">
+        <button class="pad" data-dir="left">◀</button>
+        <button class="pad" data-dir="down">▼</button>
+        <button class="pad" data-dir="right">▶</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="snake.js"></script>
+</body>
+</html>
